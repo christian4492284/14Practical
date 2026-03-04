@@ -67,5 +67,21 @@ public class chainedHash {
         return null;
     }
 
+    //deletion method
+    public boolean delete(String key) {
+        int index = hash(key);
+
+        // Search and remove from linked list
+        for (Entry entry : table[index]) {
+            if (entry.key.equals(key)) {
+                table[index].remove(entry);
+                numElements--;
+                return true;
+            }
+        }
+
+        return false;
+    }
+
 
 }
