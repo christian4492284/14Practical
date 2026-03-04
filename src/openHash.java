@@ -33,4 +33,34 @@ public class openHash {
         }
         return hash + 1;
     }
+
+    //Insertion
+    public void insert(String key, String value){
+        //check if we need to resize
+        if ((double) (numElements + 1) / tableSize > MAX_LOAD_FACTOR){
+            resize();
+        }
+        int index = hash(key);
+        int startIndex = index;
+
+        //linear probing
+        while (table[index] != null && !table[index].deleted){
+            if (table[index].key.equals(key)){
+                table[index].value = value;
+                return;;
+            }
+
+            //move to the next slot
+            index = (index % tableSize) + 1;
+
+            //if the table is full
+            if (index == startIndex){
+                return;
+            }
+        }
+
+        //found empty or deleted slot
+        table[index] = new Entry(key, value);
+        numElements++;
+    }
 }
