@@ -27,5 +27,14 @@ public class chainedHash {
         this.numElements = 0;
     }
 
+    //hash function
+    public int hash(String key) {
+        int hash = 0;
+        for (int i = 0; i < key.length(); i++) {
+            hash = (hash * 31 + key.charAt(i)) % tableSize;
+        }
+        return hash + 1;
+    }
+
 
 }
