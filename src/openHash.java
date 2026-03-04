@@ -96,4 +96,20 @@ public class openHash {
         }
         return false;
     }
+
+    //resize method when load factor gets too high
+    private void resize(){
+        int newSize = findNextPrime(tableSize * 2);
+        openHash newTable = new openHash(newSize);
+
+        //rehash
+        for (int i = 1; i <= tableSize; i++) {
+            if (table[i] != null && !table[i].deleted){
+                newTable.insert(table[i].key, table[i].value);
+            }
+        }
+        //replace the current table with the new one
+        this.table = newTable.table;
+        this.tableSize = newTable.tableSize;
+    }
 }
