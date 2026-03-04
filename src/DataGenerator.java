@@ -16,5 +16,16 @@ public class DataGenerator {
         }
     }
 
+    //Generates N key- value pairs
+    public static Pair[] generateData(){
+        System.out.println("Generating " + N + "key-value pairs");
+
+        //create array with keys 1 to N
+        Integer[] keys = new Integer[N];
+        for (int i = 0; i < N; i++){
+            keys[i] = i + 1;
+        }
+    }
+
 
 }
