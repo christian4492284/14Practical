@@ -53,5 +53,19 @@ public class chainedHash {
         numElements++;
     }
 
+    //lookUp method
+    public String lookup(String key) {
+        int index = hash(key);
+
+        // Search the linked list
+        for (Entry entry : table[index]) {
+            if (entry.key.equals(key)) {
+                return entry.value;
+            }
+        }
+
+        return null;
+    }
+
 
 }
