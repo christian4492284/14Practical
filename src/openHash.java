@@ -47,7 +47,7 @@ public class openHash {
         while (table[index] != null && !table[index].deleted){
             if (table[index].key.equals(key)){
                 table[index].value = value;
-                return;;
+                return;
             }
 
             //move to the next slot
@@ -112,4 +112,25 @@ public class openHash {
         this.table = newTable.table;
         this.tableSize = newTable.tableSize;
     }
+
+    //find next prime number
+    private int findNextPrime(int n){
+        while (!isPrime(n)) {
+            n++;
+        }
+        return n;
+    }
+
+    //check if a number is a prime
+    private boolean isPrime(int n){
+        if (n <= 1) return false;
+        if (n <= 3) return true;
+        if (n % 2 ==0 || n % 3 == 0) return false;
+
+        for (int i = 5; i * i <= n; i += 6){
+            if (n % i == 0 || n % (i + 2) == 0) return false;
+        }
+        return true;
+    }
+
 }
