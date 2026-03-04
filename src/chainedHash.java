@@ -16,4 +16,16 @@ public class chainedHash {
     private int numElements;
 
 
+    @SuppressWarnings("unchecked")
+    public chainedHash(int size) {
+        this.tableSize = size;
+        this.table = new LinkedList[size + 1];
+
+        for (int i = 1; i <= size; i++){
+            table[i] = new LinkedList<>();
+        }
+        this.numElements = 0;
+    }
+
+
 }
