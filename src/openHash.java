@@ -78,4 +78,22 @@ public class openHash {
         }
         return null;
     }
+
+    //Delete a key (lazy deletion)
+
+    public boolean delete(String key){
+        int index = hash(key);
+        int startIndex = index;
+
+        while (table[index] != null){
+            if (!table[index].deleted && table[index].key.equals(key)){
+                table[index].deleted = true;
+                numElements--;
+                return true;
+            }
+            index = (index % tableSize) + 1;
+            if (index == startIndex) break;
+        }
+        return false;
+    }
 }
