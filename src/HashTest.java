@@ -69,4 +69,23 @@ public class HashTest {
         return totalTime / REPETITIONS;
     }
 
+    //time chained hashing insertions
+    private static double timeChainedHashing(DataGenerator.Pair[] data, int numToInsert) {
+        double totalTime = 0;
+
+        for (int rep = 0; rep < REPETITIONS; rep++) {
+            chainedHash table = new chainedHash(TABLE_SIZE);
+
+            long start = System.currentTimeMillis();
+            for (int i = 0; i < numToInsert; i++) {
+                table.insert(data[i].key, data[i].value);
+            }
+            long end = System.currentTimeMillis();
+
+            totalTime += (end - start);
+        }
+
+        return totalTime / REPETITIONS;
+    }
+
 }
