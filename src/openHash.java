@@ -63,4 +63,19 @@ public class openHash {
         table[index] = new Entry(key, value);
         numElements++;
     }
+
+    //lookUp method
+    public String lookup(String key) {
+        int index = hash(key);
+        int startIndex = index;
+
+        while (table[index] !=null){
+            if (!table[index].deleted && table[index].key.equals(key)){
+                return table[index].value;
+            }
+            index = (index % tableSize) + 1;
+            if (index == startIndex) break;;
+        }
+        return null;
+    }
 }
