@@ -30,6 +30,16 @@ public class DataGenerator {
         List<Integer> keyList = Arrays.asList(keys);
         Collections.shuffle(keyList);
         keys = keyList.toArray(new Integer[0]);
+
+        //create pairs with data as String of position
+        Pair[] data = new Pair[N];
+        for (int i = 0; i < N; i++){
+            data[i] = new Pair(
+                    String.valueOf(keys[i]),
+                    String.valueOf(i + 1)
+            );
+        }
+        return data;
     }
 
 
