@@ -35,6 +35,23 @@ public class chainedHash {
         }
         return hash + 1;
     }
+    //insert method for chained hashing
+    public void insert(String key, String value) {
+        int index = hash(key);
+
+        // Search the linked list at this index
+        for (Entry entry : table[index]) {
+            if (entry.key.equals(key)) {
+                // Key found - update value
+                entry.value = value;
+                return;
+            }
+        }
+
+        // Key not found - add to END of list
+        table[index].add(new Entry(key, value));
+        numElements++;
+    }
 
 
 }
