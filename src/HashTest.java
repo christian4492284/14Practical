@@ -50,5 +50,23 @@ public class HashTest {
         System.out.println("-".repeat(70));
         System.out.println("\nExperiment complete!");
     }
+    //time open hashing insertions
+    private static double timeOpenHashing(DataGenerator.Pair[] data, int numToInsert) {
+        double totalTime = 0;
+
+        for (int rep = 0; rep < REPETITIONS; rep++) {
+            openHash table = new openHash(TABLE_SIZE);
+
+            long start = System.currentTimeMillis();
+            for (int i = 0; i < numToInsert; i++) {
+                table.insert(data[i].key, data[i].value);
+            }
+            long end = System.currentTimeMillis();
+
+            totalTime += (end - start);
+        }
+
+        return totalTime / REPETITIONS;
+    }
 
 }
